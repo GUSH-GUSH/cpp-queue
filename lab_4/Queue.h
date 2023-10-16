@@ -118,17 +118,18 @@ template<typename T>
 void Queue<T>::Reverse() {
 	if (!head || head == tail) return;
 
-	unsigned length = this->length;
+	queueItem* newHead = NULL;
+	queueItem* currItem = NULL;
+	tail = head;
 
-	T* arr = new T[length];
-
-	for (unsigned i = 0; i < length; i++) {
-		try { arr[i] = this->Dequeue(); }
-		catch (const exception& ex) { cout << "Some Error!"; break; }
+	while (head) {
+		currItem = head;
+		head = head->nextItem;
+		currItem->nextItem = newHead;
+		newHead = currItem;
 	}
-	for (unsigned i = length; i != 0; ) this->Enqueue(arr[--i]);
 	
-	delete[] arr;
+	head = newHead;
 }
 
 

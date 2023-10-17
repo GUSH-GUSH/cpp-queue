@@ -1,1 +1,113 @@
+#pragma once
+
+#ifndef QUEUE_INL
+#define QUEUE_INL
+
 #include "Queue.h"
+
+
+template<typename T>	//Добавление в конец очереди
+void Queue<T>::Enqueue(const T data) {
+	queueItem* newItem = new queueItem(data);
+
+	if (!head || !tail) head = tail = newItem;
+	else {
+		tail->nextItem = newItem;
+		tail = tail->nextItem;
+	}
+	this->length++;
+}
+
+template<typename T>	//Извлечение из начала очереди
+T Queue<T>::Dequeue() {
+	if (!head) throw exception("Черга порожня");
+
+	queueItem* newHead = head->nextItem;
+	T data = head->data;
+	delete head;
+	head = newHead;
+
+	this->length--;
+	return data;
+}
+
+template<typename T>
+void Queue<T>::Clear() {
+	length = 0;
+	tail = NULL;
+	while (head) {
+		queueItem* newHead = head->nextItem;
+		delete head;
+		head = newHead;
+	}
+}
+
+
+
+template<typename T>
+void Queue<T>::ChangeFirstAndLast() {
+	if (!head || !head->nextItem) return;
+
+	queueItem* prevLastItem = head;
+	queueItem* lastItem = head->nextItem;
+
+	for (; lastItem->nextItem; prevLastItem = lastItem, lastItem = lastItem->nextItem);
+
+	if (prevLastItem == head)
+		lastItem->nextItem = head;
+	else {
+		prevLastItem->nextItem = head;
+		lastItem->nextItem = head->nextItem;
+	}
+
+	head->nextItem = NULL;
+	tail = head;
+	head = lastItem;
+}
+
+
+
+template<typename T>
+void Queue<T>::Reverse() {
+	if (!head || head == tail) return;
+
+	queueItem* newHead = NULL;
+	queueItem* currItem = NULL;
+	tail = head;
+
+	while (head) {
+		currItem = head;
+		head = head->nextItem;
+		currItem->nextItem = newHead;
+		newHead = currItem;
+	}
+
+	head = newHead;
+}
+
+
+
+template<typename T>
+bool Queue<T>::Contain(const T data) {
+	if (!head) return false;
+
+	for (queueItem* item = head; item; item = item->nextItem)
+		if (item->data == data) return true;
+
+	return false;
+}
+
+template<typename T>
+void Queue<T>::Print() {
+	if (!head) { cout << "Черга порожня\n"; return; }
+
+	for (queueItem* i = head; i; i = i->nextItem)
+		cout << i->data << "  ";
+	cout << "\n";
+	cout << "^\n";
+	cout << "Початок\n";
+}
+
+
+
+#endif

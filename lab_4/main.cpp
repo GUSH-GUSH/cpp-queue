@@ -17,6 +17,7 @@ int main()
 	SetConsoleOutputCP(1251);
 	Queue<int> queue;
 
+	//Додавання стандартних елементів
 	for (int i = 0; i < 6; i++)
 		queue.Enqueue(i);
 	
@@ -51,7 +52,7 @@ int main()
 			queue.Enqueue(InputElement());
 			break;
 		case 2:	//		Видалити
-			try { result = "Видалення елемента " + to_string(queue.Dequeue()); }
+			try { queue.Dequeue(); }
 			catch (const exception& ex) { result = ex.what(); }
 			break;
 		case 3:	//		Розвернути

@@ -6,7 +6,7 @@
 #include "Queue.h"
 
 
-template<typename T>	//Добавление в конец очереди
+template<typename T>	//Додавання в кінець
 void Queue<T>::Enqueue(const T data) {
 	queueItem* newItem = new queueItem(data);
 
@@ -18,7 +18,7 @@ void Queue<T>::Enqueue(const T data) {
 	this->length++;
 }
 
-template<typename T>	//Извлечение из начала очереди
+template<typename T>	//Видалення із початку
 T Queue<T>::Dequeue() {
 	if (!head) throw exception("Черга порожня");
 
@@ -51,7 +51,7 @@ void Queue<T>::ChangeFirstAndLast() {
 	queueItem* prevLastItem = head;
 	queueItem* lastItem = head->nextItem;
 
-	for (; lastItem->nextItem; prevLastItem = lastItem, lastItem = lastItem->nextItem);
+	while (lastItem->nextItem) { prevLastItem = lastItem; lastItem = lastItem->nextItem; }
 
 	if (prevLastItem == head)
 		lastItem->nextItem = head;
@@ -69,7 +69,7 @@ void Queue<T>::ChangeFirstAndLast() {
 
 template<typename T>
 void Queue<T>::Reverse() {
-	if (!head || head == tail) return;
+	if (!head || !head->nextItem) return;
 
 	queueItem* newHead = NULL;
 	queueItem* currItem = NULL;

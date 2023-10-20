@@ -28,21 +28,21 @@ public:
 	unsigned GetLength() { return length; }
 
 
-	void Enqueue(const T data);		//Добавление в конец очереди
+	void Enqueue(const T data);		//Додавання в кінець
 
-	T Dequeue();					//Извлечение из начала очереди
+	T Dequeue();					//Видалення із початку
 
-	void Clear();
-
-
-
-	void ChangeFirstAndLast();
-
-	void Reverse();
+	void Clear();					//Очистка
 
 
 
-	bool Contain(const T data);
+	void ChangeFirstAndLast();		//Заміна першого й останнього
+
+	void Reverse();					//Розворот черги
+
+
+
+	bool Contain(const T data);		//Чи є в черзі елемент
 
 
 	void Print();
